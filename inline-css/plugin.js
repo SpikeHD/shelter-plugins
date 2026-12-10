@@ -522,12 +522,12 @@ var loader = {
 //#endregion
 //#region plugins/inline-css/components/Editor.scss
 const classes$1 = {
-	"controls": "alHKPa_controls",
+	"monaco-editor": "alHKPa_monaco-editor",
+	"popout": "alHKPa_popout",
+	"ceditor": "alHKPa_ceditor",
 	"line-numbers": "alHKPa_line-numbers",
 	"glyph-margin": "alHKPa_glyph-margin",
-	"popout": "alHKPa_popout",
-	"monaco-editor": "alHKPa_monaco-editor",
-	"ceditor": "alHKPa_ceditor"
+	"controls": "alHKPa_controls"
 };
 const css$1 = `.alHKPa_ceditor {
   border-radius: 5px;
@@ -626,13 +626,13 @@ const Popout = () => (0, import_web$22.getNextElement)(_tmpl$$3);
 //#endregion
 //#region plugins/inline-css/components/Window.scss
 const classes = {
+	"main": "EVeMMG_main",
+	"content": "EVeMMG_content",
 	"topbar": "EVeMMG_topbar",
 	"window": "EVeMMG_window",
-	"resize": "EVeMMG_resize",
 	"inner": "EVeMMG_inner",
-	"content": "EVeMMG_content",
-	"exit": "EVeMMG_exit",
-	"main": "EVeMMG_main"
+	"resize": "EVeMMG_resize",
+	"exit": "EVeMMG_exit"
 };
 const css = `.EVeMMG_window {
   z-index: 99999;

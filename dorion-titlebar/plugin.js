@@ -35,14 +35,14 @@ var require_web = __commonJS({ "solid-js/web"(exports, module) {
 //#endregion
 //#region plugins/dorion-titlebar/index.scss
 const classes = {
-	"svgmax": "e6P4KG_svgmax",
-	"topright": "e6P4KG_topright",
-	"topclose": "e6P4KG_topclose",
-	"maximized": "e6P4KG_maximized",
-	"dorion_topbar": "e6P4KG_dorion_topbar",
-	"topmin": "e6P4KG_topmin",
 	"topmax": "e6P4KG_topmax",
-	"svgunmax": "e6P4KG_svgunmax"
+	"topmin": "e6P4KG_topmin",
+	"dorion_topbar": "e6P4KG_dorion_topbar",
+	"topright": "e6P4KG_topright",
+	"svgmax": "e6P4KG_svgmax",
+	"svgunmax": "e6P4KG_svgunmax",
+	"topclose": "e6P4KG_topclose",
+	"maximized": "e6P4KG_maximized"
 };
 const css = `.e6P4KG_dorion_topbar {
   background-color: var(--background-base-lowest);
@@ -476,12 +476,15 @@ const waitDiscordPanel = (callbackFn) => waitForElm([
 ], { callbackFn });
 const injectControls = async () => {
 	insertTitleBar(document.body);
-	const discordPanel = await waitDiscordPanel((elm) => insertTitleBar(elm));
+	await waitDiscordPanel((elm) => insertTitleBar(elm));
 	const discordBar = await waitForElm([
+		">div#app-mount",
+		">div[class*=appAsidePanelWrapper]",
+		">div[class*=notAppAsidePanel]",
 		"div[data-layer=base]>div[class*=container]",
 		">div[class*=base]",
 		[">div[class*=bar_]", ">div[class*=-bar]"]
-	], { root: discordPanel });
+	]);
 	waitForElm(">div[class*=trailing]", {
 		callbackFn: (elm) => {
 			insertStandaloneControl(elm);
