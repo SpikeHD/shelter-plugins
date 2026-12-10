@@ -39,8 +39,9 @@ const injectControls = async () => {
   // always keep a title bar available if following elms not available
   insertTitleBar(document.body)
   // cancel old observer to inject new controls
-  const discordPanel = await waitDiscordPanel(elm => insertTitleBar(elm))
-  const discordBar = await waitForElm(['div[data-layer=base]>div[class*=container]', '>div[class*=base]', ['>div[class*=bar_]', '>div[class*=-bar]']], {root:discordPanel})
+  await waitDiscordPanel(elm => insertTitleBar(elm))
+  // Discord replaces the panel after logging in, so look for the bar from the document
+  const discordBar = await waitForElm(['>div#app-mount', '>div[class*=appAsidePanelWrapper]', '>div[class*=notAppAsidePanel]', 'div[data-layer=base]>div[class*=container]', '>div[class*=base]', ['>div[class*=bar_]', '>div[class*=-bar]']])
   waitForElm('>div[class*=trailing]', {callbackFn: elm => {
     insertStandaloneControl(elm)
   }, root: discordBar})
