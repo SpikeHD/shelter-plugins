@@ -3,7 +3,10 @@ import { t } from '../../util/i18n.js'
 
 const {
   flux: {
-    dispatcher: FluxDispatcher
+    dispatcher: FluxDispatcher,
+    stores: {
+      NotificationSettingsStore
+    }
   },
   solid: {
     createSignal,
@@ -89,7 +92,11 @@ export const onLoad = async () => {
   const cfg = JSON.parse(await invoke('read_config_file'))
   setSettings(cfg)
 
-  if (cfg.desktop_notifications) {
+  // Discord's switch can already be on while our config still has the default, so sync it
+  const desktopType = NotificationSettingsStore?.getDesktopType()
+  if (desktopType) await desktopTypeHandler({ desktopType })
+
+  if (settings()?.desktop_notifications) {
     Notification.requestPermission()
   }
 }
