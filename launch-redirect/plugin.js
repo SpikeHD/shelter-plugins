@@ -36,9 +36,9 @@ var require_web = __commonJS({ "solid-js/web"(exports, module) {
 //#region plugins/launch-redirect/index.scss
 const classes = {
 	"selected": "osDxmG_selected",
-	"dot": "osDxmG_dot",
 	"label": "osDxmG_label",
-	"row": "osDxmG_row"
+	"row": "osDxmG_row",
+	"dot": "osDxmG_dot"
 };
 const css = `.osDxmG_row {
   cursor: pointer;

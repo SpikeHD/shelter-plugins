@@ -122,7 +122,7 @@ function t(key, replace) {
 
 //#endregion
 //#region plugins/dorion-notifications/index.tsx
-const { flux: { dispatcher: FluxDispatcher }, solid: { createSignal } } = shelter;
+const { flux: { dispatcher: FluxDispatcher, stores: { NotificationSettingsStore } }, solid: { createSignal } } = shelter;
 const [settings, setSettings] = createSignal(null);
 const saveSettings = async (patch) => {
 	try {
@@ -180,7 +180,9 @@ FluxDispatcher.subscribe("RPC_NOTIFICATION_CREATE", notifHandler);
 const onLoad = async () => {
 	const cfg = JSON.parse(await invoke("read_config_file"));
 	setSettings(cfg);
-	if (cfg.desktop_notifications) Notification.requestPermission();
+	const desktopType = NotificationSettingsStore?.getDesktopType();
+	if (desktopType) await desktopTypeHandler({ desktopType });
+	if (settings()?.desktop_notifications) Notification.requestPermission();
 };
 const onUnload = () => {
 	FluxDispatcher.unsubscribe("NOTIFICATIONS_SET_DESKTOP_TYPE", desktopTypeHandler);
