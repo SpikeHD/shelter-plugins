@@ -20,6 +20,8 @@ interface Props {
   disabled?: boolean
 }
 
+const modifierKeys = ['Control', 'Alt', 'Shift', 'Meta']
+
 let injectedCss = false
 
 export function KeybindInput(props: Props) {
@@ -60,17 +62,10 @@ export function KeybindInput(props: Props) {
       return
     }
 
-    // if ctrl, alt, or shift, add it to the front of the keybind
-    switch (e.key) {
-    case 'Control':
-    case 'Alt':
-    case 'Shift':
-    case 'Meta':
-      setKeybind([keycode, ...keybind()])
-      break
-    default:
-      setKeybind([...keybind(), keycode])
-    }
+    const keys = [...keybind(), keycode]
+    const modifiers = keys.filter((k) => modifierKeys.includes(k.name))
+    const others = keys.filter((k) => !modifierKeys.includes(k.name))
+    setKeybind([...modifiers, ...others])
   }
 
   const keyUp = (e) => {
