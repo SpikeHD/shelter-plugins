@@ -237,12 +237,12 @@ function t(key, replace) {
 //#endregion
 //#region plugins/dorion-theme-browser/components/ThemeCard.tsx.scss
 const classes$1 = {
-	"info": "JQAzuG_info",
-	"thumbnail": "JQAzuG_thumbnail",
-	"themeCard": "JQAzuG_themeCard",
 	"name": "JQAzuG_name",
 	"contents": "JQAzuG_contents",
-	"installButton": "JQAzuG_installButton"
+	"thumbnail": "JQAzuG_thumbnail",
+	"info": "JQAzuG_info",
+	"installButton": "JQAzuG_installButton",
+	"themeCard": "JQAzuG_themeCard"
 };
 const css$1 = `.JQAzuG_themeCard {
   text-align: left;
@@ -397,13 +397,13 @@ const themeInstallationModel = async (link, name) => {
 //#region plugins/dorion-theme-browser/components/ThemePage.tsx.scss
 const classes = {
 	"bot16": "gqruia_bot16",
-	"sortSection": "gqruia_sortSection",
 	"shead": "gqruia_shead",
-	"pagesOuter": "gqruia_pagesOuter",
-	"pages": "gqruia_pages",
 	"searchBox": "gqruia_searchBox",
+	"pagesOuter": "gqruia_pagesOuter",
 	"pageBtn": "gqruia_pageBtn",
-	"themeCards": "gqruia_themeCards"
+	"themeCards": "gqruia_themeCards",
+	"sortSection": "gqruia_sortSection",
+	"pages": "gqruia_pages"
 };
 const css = `.gqruia_shead {
   margin-top: 16px;

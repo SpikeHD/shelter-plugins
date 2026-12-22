@@ -155,13 +155,13 @@ function t(key, replace) {
 //#region plugins/dorion-custom-keybinds/components/Keybinds.tsx.scss
 const classes$2 = {
 	"keybindsHeader": "Zz-Z3G_keybindsHeader",
-	"keybindSection": "Zz-Z3G_keybindSection",
-	"keybindsSwitch": "Zz-Z3G_keybindsSwitch",
-	"header": "Zz-Z3G_header",
+	"keybindsButton": "Zz-Z3G_keybindsButton",
 	"keybindRestartButton": "Zz-Z3G_keybindRestartButton",
+	"keybindSection": "Zz-Z3G_keybindSection",
 	"keybindsBanner": "Zz-Z3G_keybindsBanner",
+	"header": "Zz-Z3G_header",
 	"keybindRestartCard": "Zz-Z3G_keybindRestartCard",
-	"keybindsButton": "Zz-Z3G_keybindsButton"
+	"keybindsSwitch": "Zz-Z3G_keybindsSwitch"
 };
 const css$2 = `.Zz-Z3G_keybindSection {
   flex-direction: column;
@@ -230,13 +230,13 @@ const css$2 = `.Zz-Z3G_keybindSection {
 //#endregion
 //#region plugins/dorion-custom-keybinds/components/KeybindSection.tsx.scss
 const classes$1 = {
-	"divider": "QTLdLq_divider",
-	"keybindRoot": "QTLdLq_keybindRoot",
-	"keybindSection": "QTLdLq_keybindSection",
+	"note": "QTLdLq_note",
 	"keybindArea": "QTLdLq_keybindArea",
-	"removeButton": "QTLdLq_removeButton",
+	"keybindSection": "QTLdLq_keybindSection",
+	"divider": "QTLdLq_divider",
 	"actionSection": "QTLdLq_actionSection",
-	"note": "QTLdLq_note"
+	"removeButton": "QTLdLq_removeButton",
+	"keybindRoot": "QTLdLq_keybindRoot"
 };
 const css$1 = `.QTLdLq_divider {
   margin-top: 16px;
@@ -297,11 +297,11 @@ const css$1 = `.QTLdLq_divider {
 //#endregion
 //#region components/KeybindInput.tsx.scss
 const classes = {
-	"keybindButton": "N-HDcq_keybindButton",
-	"keybindContainer": "N-HDcq_keybindContainer",
 	"keybindInput": "N-HDcq_keybindInput",
 	"keybindPlaceholder": "N-HDcq_keybindPlaceholder",
 	"recording": "N-HDcq_recording",
+	"keybindContainer": "N-HDcq_keybindContainer",
+	"keybindButton": "N-HDcq_keybindButton",
 	"pulse": "N-HDcq_pulse"
 };
 const css = `.N-HDcq_keybindContainer {
@@ -395,6 +395,12 @@ var import_web$27 = __toESM(require_web(), 1);
 var import_web$28 = __toESM(require_web(), 1);
 const _tmpl$$2 = /*#__PURE__*/ (0, import_web$19.template)(`<div><div></div><div></div></div>`, 6);
 const { solid: { createSignal: createSignal$2, onCleanup }, ui: { Text: Text$2, injectCss: injectCss$2 } } = shelter;
+const modifierKeys = [
+	"Control",
+	"Alt",
+	"Shift",
+	"Meta"
+];
 let injectedCss$2 = false;
 function KeybindInput(props) {
 	if (!injectedCss$2) {
@@ -420,15 +426,10 @@ function KeybindInput(props) {
 			return;
 		}
 		if (keybind().find((k) => k.code === keycode.code)) return;
-		switch (e.key) {
-			case "Control":
-			case "Alt":
-			case "Shift":
-			case "Meta":
-				setKeybind([keycode, ...keybind()]);
-				break;
-			default: setKeybind([...keybind(), keycode]);
-		}
+		const keys = [...keybind(), keycode];
+		const modifiers = keys.filter((k) => modifierKeys.includes(k.name));
+		const others = keys.filter((k) => !modifierKeys.includes(k.name));
+		setKeybind([...modifiers, ...others]);
 	};
 	const keyUp = (e) => {
 		const keycode = {

@@ -158,10 +158,10 @@ var require_web = __commonJS({ "solid-js/web"(exports, module) {
 //#endregion
 //#region plugins/dorion-settings/pages/PerformancePage.tsx.scss
 const classes$11 = {
-	"tophead": "ZN8ggW_tophead",
 	"pbuttons": "ZN8ggW_pbuttons",
-	"shead": "ZN8ggW_shead",
-	"stext": "ZN8ggW_stext"
+	"stext": "ZN8ggW_stext",
+	"tophead": "ZN8ggW_tophead",
+	"shead": "ZN8ggW_shead"
 };
 const css$11 = `.ZN8ggW_tophead {
   margin-bottom: 16px;
@@ -642,11 +642,11 @@ function PerformancePage() {
 //#endregion
 //#region plugins/dorion-settings/pages/ProfilesPage.tsx.scss
 const classes$8 = {
-	"sbutton": "_2nPZKq_sbutton",
-	"shead": "_2nPZKq_shead",
-	"splitbutton": "_2nPZKq_splitbutton",
+	"tophead": "_2nPZKq_tophead",
 	"pbuttons": "_2nPZKq_pbuttons",
-	"tophead": "_2nPZKq_tophead"
+	"sbutton": "_2nPZKq_sbutton",
+	"splitbutton": "_2nPZKq_splitbutton",
+	"shead": "_2nPZKq_shead"
 };
 const css$8 = `._2nPZKq_tophead {
   margin-bottom: 16px;
@@ -822,10 +822,10 @@ function ProfilesPage() {
 //#endregion
 //#region plugins/dorion-settings/pages/SettingsPage.tsx.scss
 const classes$7 = {
-	"shead": "akYvUa_shead",
-	"left16": "akYvUa_left16",
 	"tophead": "akYvUa_tophead",
-	"ohead": "akYvUa_ohead"
+	"ohead": "akYvUa_ohead",
+	"shead": "akYvUa_shead",
+	"left16": "akYvUa_left16"
 };
 const css$7 = `.akYvUa_tophead {
   margin-bottom: 16px;
@@ -851,10 +851,10 @@ const css$7 = `.akYvUa_tophead {
 //#endregion
 //#region components/Radio.tsx.scss
 const classes$6 = {
-	"selected": "Ch7osa_selected",
-	"radio": "Ch7osa_radio",
 	"radioButton": "Ch7osa_radioButton",
-	"radioButtonInner": "Ch7osa_radioButtonInner"
+	"radioButtonInner": "Ch7osa_radioButtonInner",
+	"radio": "Ch7osa_radio",
+	"selected": "Ch7osa_selected"
 };
 const css$6 = `.Ch7osa_radio {
   color: var(--interactive-normal);
@@ -1318,14 +1318,14 @@ function SettingsPage() {
 //#endregion
 //#region plugins/dorion-settings/pages/ChangelogPage.tsx.scss
 const classes$5 = {
-	"badges": "yPVoxW_badges",
-	"badge": "yPVoxW_badge",
-	"card": "yPVoxW_card",
-	"title": "yPVoxW_title",
 	"spinner": "yPVoxW_spinner",
-	"spin": "yPVoxW_spin",
+	"title": "yPVoxW_title",
 	"contents": "yPVoxW_contents",
-	"tophead": "yPVoxW_tophead"
+	"badges": "yPVoxW_badges",
+	"spin": "yPVoxW_spin",
+	"card": "yPVoxW_card",
+	"tophead": "yPVoxW_tophead",
+	"badge": "yPVoxW_badge"
 };
 const css$5 = `.yPVoxW_tophead {
   justify-content: space-between;
@@ -3505,17 +3505,17 @@ function ChangelogPage() {
 //#endregion
 //#region plugins/dorion-settings/components/ClientModList.tsx.scss
 const classes$4 = {
+	"pheader": "XZjauW_pheader",
 	"pbuttons": "XZjauW_pbuttons",
 	"plist": "XZjauW_plist",
-	"pheader": "XZjauW_pheader",
-	"left16": "XZjauW_left16",
-	"shead": "XZjauW_shead",
-	"mcell": "XZjauW_mcell",
+	"top16": "XZjauW_top16",
 	"plistrow": "XZjauW_plistrow",
 	"sbutton": "XZjauW_sbutton",
 	"scell": "XZjauW_scell",
+	"mcell": "XZjauW_mcell",
+	"shead": "XZjauW_shead",
 	"top32": "XZjauW_top32",
-	"top16": "XZjauW_top16"
+	"left16": "XZjauW_left16"
 };
 const css$4 = `.XZjauW_shead {
   margin-top: 16px;
@@ -3677,16 +3677,16 @@ else if (modName === "Equicord" && newClientMods.includes("Vencord")) newClientM
 //#endregion
 //#region plugins/dorion-settings/components/PluginList.tsx.scss
 const classes$3 = {
-	"sbutton": "V6is4W_sbutton",
-	"scell": "V6is4W_scell",
-	"mcell": "V6is4W_mcell",
-	"top16": "V6is4W_top16",
 	"left16": "V6is4W_left16",
 	"top32": "V6is4W_top32",
+	"scell": "V6is4W_scell",
+	"pbuttons": "V6is4W_pbuttons",
+	"mcell": "V6is4W_mcell",
+	"top16": "V6is4W_top16",
 	"plist": "V6is4W_plist",
-	"pheader": "V6is4W_pheader",
+	"sbutton": "V6is4W_sbutton",
 	"plistrow": "V6is4W_plistrow",
-	"pbuttons": "V6is4W_pbuttons"
+	"pheader": "V6is4W_pheader"
 };
 const css$3 = `.V6is4W_plist {
   flex-direction: column;
@@ -3892,10 +3892,10 @@ function PluginList(props) {
 //#endregion
 //#region plugins/dorion-settings/pages/PluginsPage.tsx.scss
 const classes$2 = {
-	"shead": "X31w8G_shead",
-	"openButton": "X31w8G_openButton",
 	"left16": "X31w8G_left16",
+	"shead": "X31w8G_shead",
 	"pbuttons": "X31w8G_pbuttons",
+	"openButton": "X31w8G_openButton",
 	"tophead": "X31w8G_tophead",
 	"card": "X31w8G_card"
 };
@@ -4336,12 +4336,12 @@ function ThemesPage() {
 //#endregion
 //#region plugins/dorion-settings/pages/RPC.tsx.scss
 const classes = {
-	"bot16": "ycw7DW_bot16",
-	"customNote": "ycw7DW_customNote",
-	"stextboxInput": "ycw7DW_stextboxInput",
-	"customInstallBtn": "ycw7DW_customInstallBtn",
 	"shead": "ycw7DW_shead",
-	"stextbox": "ycw7DW_stextbox"
+	"bot16": "ycw7DW_bot16",
+	"customInstallBtn": "ycw7DW_customInstallBtn",
+	"customNote": "ycw7DW_customNote",
+	"stextbox": "ycw7DW_stextbox",
+	"stextboxInput": "ycw7DW_stextboxInput"
 };
 const css = `.ycw7DW_shead {
   margin-top: 16px;
