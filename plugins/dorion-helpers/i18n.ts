@@ -1,3 +1,4 @@
+import ar from '../../i18n/ar.json' with { type: 'json' }
 import en from '../../i18n/en.json' with { type: 'json' }
 import es from '../../i18n/es.json' with { type: 'json' }
 import id from '../../i18n/id.json' with { type: 'json' }
@@ -16,6 +17,7 @@ declare global {
 const languages: {
   [key: string]: Record<string, unknown>
 } = {
+  ar,
   en,
   es,
   id,
