@@ -237,12 +237,12 @@ function t(key, replace) {
 //#endregion
 //#region plugins/dorion-theme-browser/components/ThemeCard.tsx.scss
 const classes$1 = {
-	"name": "JQAzuG_name",
-	"contents": "JQAzuG_contents",
-	"thumbnail": "JQAzuG_thumbnail",
-	"info": "JQAzuG_info",
 	"installButton": "JQAzuG_installButton",
-	"themeCard": "JQAzuG_themeCard"
+	"contents": "JQAzuG_contents",
+	"info": "JQAzuG_info",
+	"themeCard": "JQAzuG_themeCard",
+	"name": "JQAzuG_name",
+	"thumbnail": "JQAzuG_thumbnail"
 };
 const css$1 = `.JQAzuG_themeCard {
   text-align: left;
@@ -396,14 +396,14 @@ const themeInstallationModel = async (link, name) => {
 //#endregion
 //#region plugins/dorion-theme-browser/components/ThemePage.tsx.scss
 const classes = {
-	"bot16": "gqruia_bot16",
 	"shead": "gqruia_shead",
-	"searchBox": "gqruia_searchBox",
-	"pagesOuter": "gqruia_pagesOuter",
-	"pageBtn": "gqruia_pageBtn",
 	"themeCards": "gqruia_themeCards",
+	"bot16": "gqruia_bot16",
+	"pagesOuter": "gqruia_pagesOuter",
 	"sortSection": "gqruia_sortSection",
-	"pages": "gqruia_pages"
+	"pageBtn": "gqruia_pageBtn",
+	"pages": "gqruia_pages",
+	"searchBox": "gqruia_searchBox"
 };
 const css = `.gqruia_shead {
   margin-top: 16px;

@@ -141,15 +141,15 @@ const timestampToRelative = (timestamp) => {
 //#region plugins/shelteRPC/components/GameCard.scss
 const classes$2 = {
 	"cardNone": "zS7Qtq_cardNone",
-	"gameCardIcons": "zS7Qtq_gameCardIcons",
-	"cardPlaying": "zS7Qtq_cardPlaying",
-	"gameCardLastPlayed": "zS7Qtq_gameCardLastPlayed",
 	"trash": "zS7Qtq_trash",
-	"lastPlayedTimestamp": "zS7Qtq_lastPlayedTimestamp",
+	"gameCardName": "zS7Qtq_gameCardName",
+	"cardPlayed": "zS7Qtq_cardPlayed",
+	"cardPlaying": "zS7Qtq_cardPlaying",
+	"gameCardIcons": "zS7Qtq_gameCardIcons",
+	"gameCardLastPlayed": "zS7Qtq_gameCardLastPlayed",
 	"gameCard": "zS7Qtq_gameCard",
 	"gameCardInfo": "zS7Qtq_gameCardInfo",
-	"gameCardName": "zS7Qtq_gameCardName",
-	"cardPlayed": "zS7Qtq_cardPlayed"
+	"lastPlayedTimestamp": "zS7Qtq_lastPlayedTimestamp"
 };
 const css$2 = `.zS7Qtq_gameCard {
   width: 100%;
@@ -333,11 +333,11 @@ var GameCard_default = (props) => {
 //#endregion
 //#region plugins/shelteRPC/components/RegisteredGames.scss
 const classes$1 = {
-	"modalhead": "yVnOSq_modalhead",
-	"description": "yVnOSq_description",
 	"addIt": "yVnOSq_addIt",
-	"shead": "yVnOSq_shead",
-	"tophead": "yVnOSq_tophead"
+	"description": "yVnOSq_description",
+	"tophead": "yVnOSq_tophead",
+	"modalhead": "yVnOSq_modalhead",
+	"shead": "yVnOSq_shead"
 };
 const css$1 = `.yVnOSq_description {
   margin-top: 8px;

@@ -2,6 +2,220 @@
 
 "use strict";
 
+//#region i18n/ar.json
+var _lang$4 = "العربية";
+var common$4 = {
+	"settings": "الإعدادات",
+	"plugins": "الإضافات",
+	"themes": "السمات",
+	"enable": "تفعيل",
+	"disable": "تعطيل",
+	"restart": "إعادة التشغيل",
+	"save": "حفظ",
+	"cancel": "إلغاء",
+	"confirm": "تأكيد",
+	"open": "فتح",
+	"close": "إغلاق",
+	"add": "إضافة",
+	"remove": "إزالة",
+	"delete": "حذف",
+	"install": "تثبيت",
+	"uninstall": "إلغاء التثبيت",
+	"update": "تحديث",
+	"download": "تنزيل",
+	"search": "بحث",
+	"loading": "جارٍ التحميل",
+	"error": "خطأ",
+	"success": "نجاح",
+	"warning": "تحذير",
+	"info": "معلومات",
+	"yes": "نعم",
+	"no": "لا",
+	"ok": "حسنًا",
+	"got_it": "فهمت!",
+	"yes_please": "نعم من فضلك!",
+	"nope": "لا شكرًا!",
+	"okay": "حسنًا!",
+	"previous": "السابق",
+	"next": "التالي",
+	"spikehd_shelter_plugins": "SpikeHD/shelter-plugins",
+	"vscord": "VSCord",
+	"arrpc": "arRPC",
+	"shelterpc": "shelteRPC"
+};
+var dorion_settings$4 = {
+	"title": "إعدادات {{appName}}",
+	"restart_required": "إعادة التشغيل مطلوبة",
+	"restart_warning": "بعض التغييرات تحتاج إلى إعادة تشغيل لتسري.",
+	"client_type": "نوع العميل",
+	"client_type_default": "افتراضي",
+	"client_type_ptb": "PTB",
+	"client_type_canary": "Canary",
+	"window": "النافذة",
+	"zoom_level": "مستوى التكبير",
+	"sys_tray": "التصغير إلى علبة النظام",
+	"sys_tray_note": "بدلًا من الإغلاق، سيعمل {{appName}} في الخلفية ويمكن الوصول إليه من علبة النظام.",
+	"start_maximized": "البدء بحجم أقصى",
+	"startup": "بدء التشغيل",
+	"open_on_startup": "الفتح عند بدء التشغيل",
+	"open_on_startup_note": "افتح {{appName}} عند بدء تشغيل نظامك.",
+	"start_minimized": "البدء مصغّرًا",
+	"start_minimized_note": "افتح في الخلفية عند بدء تشغيل نظامك.",
+	"misc": "متفرقات",
+	"multi_instance": "السماح بعدة نسخ",
+	"multi_instance_note": "السماح بتشغيل عدة نسخ من {{appName}} في الوقت نفسه.",
+	"use_native_titlebar": "استخدام شريط العنوان الأصلي",
+	"use_native_titlebar_note": "تعطيل شريط العنوان المخصص واستخدام شريط نظامك الأصلي بدلًا منه.",
+	"updates": "التحديثات",
+	"autoupdate": "التحديث التلقائي",
+	"autoupdate_note": "تحديث مكونات {{appName}} المختلفة تلقائيًا، مثل {{shelterPluginsLink}}.",
+	"update_notify": "أبلغني بالتحديثات"
+};
+var dorion_plugins$4 = {
+	"title": "تعديلات العميل والإضافات",
+	"client_mods": "تعديلات العميل",
+	"plugins": "الإضافات",
+	"open_plugins_folder": "فتح مجلد الإضافات",
+	"open_extensions_folder": "فتح مجلد الملحقات"
+};
+var dorion_themes$4 = {
+	"title": "متصفح السمات",
+	"theme": "السمة",
+	"none": "بدون",
+	"select_theme": "اختر سمة...",
+	"install_from_link": "تثبيت سمة من رابط",
+	"open_folder": "فتح مجلد السمات",
+	"sort_by": "ترتيب حسب...",
+	"popular": "الأشهر",
+	"creation_date": "تاريخ الإنشاء",
+	"name": "الاسم",
+	"likes": "الإعجابات",
+	"downloads": "التنزيلات",
+	"recently_updated": "حُدِّثت مؤخرًا",
+	"search_placeholder": "بحث..."
+};
+var dorion_notifications$4 = {
+	"desktop_notifications_enabled_title": "تم تفعيل إشعارات سطح المكتب",
+	"desktop_notifications_enabled_body": "ستصلك الآن إشعارات سطح المكتب!"
+};
+var dorion_keybinds$4 = {
+	"global_keybinds_experimental": "الاختصارات العامة ميزة تجريبية!",
+	"add_keybind": "إضافة اختصار",
+	"enable_global_keybinds": "تفعيل الاختصارات العامة",
+	"enable_global_keybinds_note": "تفعيل أو تعطيل الاختصارات العامة. يتطلب إعادة التشغيل.",
+	"keybinds_restart_required": "تفعيل الاختصارات العامة أو تعطيلها يتطلب إعادة التشغيل ليسري.",
+	"restart": "إعادة التشغيل"
+};
+var dorion_updater$4 = {
+	"update_title": "تحديث {{appName}}",
+	"update_body": "تم جلب تحديث لـ{{appName}}، وسيعيد {{appName}} التشغيل بعد لحظات.",
+	"updates_available": "تحديثات متاحة!",
+	"updates_available_body": "تتوفر تحديثات لـ{{appName}}. هل تريد تطبيقها؟ يمكن تعطيل هذا الإشعار من إعدادات {{appName}}",
+	"update_complete": "اكتمل التحديث!",
+	"update_complete_body": "تم تطبيق التحديث! يُرجى إعادة التشغيل لتطبيق التغييرات."
+};
+var dorion_performance$4 = {
+	"title": "الأداء وإضافات أخرى",
+	"cache": "الذاكرة المؤقتة",
+	"cache_css": "تخزين CSS مؤقتًا",
+	"cache_css_note": "احفظ على القرص شيفرة CSS التي كانت ستُحمَّل من الويب، لتقليل أوقات التحميل.",
+	"auto_clear_cache": "مسح تلقائي للذاكرة المؤقتة",
+	"auto_clear_cache_note": "امسح الذاكرة المؤقتة القائمة على الويب في كل مرة تغلق فيها {{appName}}. وهي عادة صور ونصوص وبيانات أخرى قد تتراكم!",
+	"windows_only": "هذا مدعوم على Windows فقط في الوقت الحالي.",
+	"optional_features": "ميزات اختيارية",
+	"win7_notifications": "نمط إشعار بديل",
+	"win7_notifications_note": "استخدم نمط الإشعار البديل المستخدم في Windows 7. هذا مدعوم على Windows فقط.",
+	"streamer_mode_detection": "كشف وضع البث",
+	"streamer_mode_detection_note": "اكشف تشغيل OBS وStreamlabs OBS وفعّل وضع البث تلقائيًا عند عملهما.",
+	"streamer_mode_detection_requirement": "يتطلب تفعيل خادم RPC المدمج وفحص عمليات RPC (موجود في تبويب Rich Presence).",
+	"disable_hardware_accel": "تعطيل تسريع العتاد",
+	"disable_hardware_accel_note": "تعطيل تسريع العتاد، وقد يسبب مشكلات على بعض الأنظمة. كما أن تعطيله قد يسبب مشكلات في الأداء على بعض الأنظمة. غير مدعوم على macOS.",
+	"enable_dorion_plugins": "تفعيل إضافات Dorion",
+	"do_not_disable": "لا تُعطِّل هذا الخيار.",
+	"disable_plugins_note": "إذا فعلت ذلك ستفقد وظائف أساسية. لا تمسّه إلا إذا كنت تعرف ما تفعل.",
+	"disable_plugins_warning": "أعرف أن نص «لا تُعطِّله» الكبير العريض يجعله مغريًا للتعطيل، لكن لا ينبغي أن تفعل. ستُزال من {{appName}} عدة أنظمة أساسية، مثل قائمة الإعدادات بأكملها.\n\nهذا الخيار مخصص للتصحيح والتطوير وتشغيل وظائف إصدارات قديمة من {{appName}} على إصدارات قديمة منه فقط. إن لم تكن تفعل ذلك، فلا تمسّه.",
+	"absolutely_sure": "هل أنت متأكد تمامًا؟",
+	"blur_transparency": "التمويه والشفافية",
+	"blur_warning": "قد يكون تأثير التمويه غير موثوق ونصف معطّل وبطيئًا جدًا حسب نظام التشغيل وإصداره. لمزيد من التفاصيل راجع {{windowVibrancyLink}}",
+	"window_vibrancy_crate": "حزمة window-vibrancy",
+	"blur_css": "تفعيل شيفرة CSS المدمجة لشفافية الخلفية",
+	"blur_css_note": "فعّل هذا إذا كنت لا تستخدم سمة مصممة للاستفادة من النوافذ الشفافة.",
+	"wipe_web_data": "محو كل البيانات القائمة على الويب",
+	"clear_css_cache": "مسح ذاكرة CSS المؤقتة",
+	"css_cache_cleared": "تم مسح ذاكرة CSS المؤقتة",
+	"clear_web_cache_warning": "مسح ذاكرة الويب المؤقتة سيسجّل خروجك ويعيد ضبط إعداداتك، لكنه غالبًا يساعد في حل المشكلات المتعلقة بالصلاحيات.\n\nهل تريد المتابعة؟"
+};
+var dorion_rpc$4 = {
+	"title": "Rich Presence",
+	"plugin": "الإضافة",
+	"install_shelterpc": "تثبيت إضافة shelteRPC",
+	"already_installed": "لقد ثبّت shelteRPC بالفعل!",
+	"install_note": "تثبيت هذا ليس إلزاميًا، ويمكنك استخدام إضافات arRPC (مثلًا عبر Vencord) إن أردت، لكن إضافة shelteRPC لها ميزات إضافية خاصة تعمل في Dorion فقط!",
+	"error_installing": "خطأ في تثبيت shelteRPC، راجع الطرفية لمزيد من المعلومات",
+	"successfully_installed": "تم تثبيت shelteRPC بنجاح!",
+	"server": "الخادم",
+	"integrated_server": "خادم Rich Presence المدمج",
+	"rpc_port": "منفذ الخادم",
+	"work_in_progress": "هذا العمل قيد التطوير، ولن يؤدي كل ما يؤديه arRPC بعد.",
+	"integrated_server_note": "فعّل خادم RPC المدمج لتحل الاستغناء عن تشغيل خادم arRPC منفصل. يتكامل أفضل مع {{shelteRPCLink}}، ويعمل أيضًا مع {{arRPCLink}}.",
+	"advanced_settings": "إعدادات متقدمة",
+	"enable_process_scanner": "تفعيل فاحص العمليات",
+	"process_scanner_note": "فعّل هذا إذا أردت أن يفحص {{appName}} العمليات قيد التشغيل. هذا أثقل مكوّن في RPC من حيث الأداء.",
+	"enable_ipc_connector": "تفعيل موصل IPC",
+	"ipc_connector_note": "فعّل هذا إذا أردت أن يتصل {{appName}} بالمقابس المحلية. تستخدم أشياء مثل إضافة {{vscordLink}} طريقة الاتصال هذه",
+	"enable_websocket_connector": "تفعيل موصل Websocket",
+	"websocket_connector_note": "فعّل هذا إذا أردت أن يقبل {{appName}} اتصالات websocket المحلية.",
+	"enable_secondary_events": "تفعيل الأحداث الثانوية",
+	"secondary_events_note": "فعّل هذا للسماح لـ{{appName}} بمعالجة دعوات الخوادم المفتوحة في المتصفح بشكل صحيح. لا يعمل مع arRPC."
+};
+var dorion_profiles$4 = {
+	"title": "الملفات الشخصية",
+	"create_profile": "إنشاء ملف شخصي",
+	"select_profile": "اختر ملفًا شخصيًا...",
+	"profile_name_placeholder": "أدخل اسمًا للملف الشخصي الجديد...",
+	"save_and_restart": "حفظ وإعادة تشغيل",
+	"delete_profile": "حذف الملف الشخصي المحدد"
+};
+var dorion_changelog$4 = {
+	"title": "سجل التغييرات",
+	"refresh": "تحديث",
+	"update_available": "تحديث متاح!",
+	"current_version": "إصدارك الحالي هو {{version}}",
+	"update_to": "التحديث إلى {{version}}",
+	"current": "الحالي",
+	"latest": "الأحدث",
+	"view_on_github": "عرض على GitHub"
+};
+var dorion_theme_card$4 = {
+	"install": "تثبيت",
+	"installed": "مثبَّتة",
+	"likes": "{{count}} إعجاب",
+	"downloads": "{{count}} تنزيل"
+};
+var dorion_warning_card$4 = {
+	"restart_required": "إعادة التشغيل مطلوبة",
+	"restart_message": "تم تغيير إعداد واحد أو أكثر ويحتاج إلى إعادة تشغيل ليسري.",
+	"restart_now": "إعادة التشغيل الآن",
+	"restart_later": "إعادة التشغيل لاحقًا"
+};
+var ar_default = {
+	_lang: _lang$4,
+	common: common$4,
+	dorion_settings: dorion_settings$4,
+	dorion_plugins: dorion_plugins$4,
+	dorion_themes: dorion_themes$4,
+	dorion_notifications: dorion_notifications$4,
+	dorion_keybinds: dorion_keybinds$4,
+	dorion_updater: dorion_updater$4,
+	dorion_performance: dorion_performance$4,
+	dorion_rpc: dorion_rpc$4,
+	dorion_profiles: dorion_profiles$4,
+	dorion_changelog: dorion_changelog$4,
+	dorion_theme_card: dorion_theme_card$4,
+	dorion_warning_card: dorion_warning_card$4
+};
+
+//#endregion
 //#region i18n/en.json
 var _lang$3 = "English";
 var common$3 = {
@@ -858,6 +1072,7 @@ var ru_default = {
 //#endregion
 //#region plugins/dorion-helpers/i18n.ts
 const languages = {
+	ar: ar_default,
 	en: en_default,
 	es: es_default,
 	id: id_default,
